@@ -12,6 +12,10 @@ def emot_detector():
 
     response = emotion_detector(text_to_analyze)
 
+    # Blank or invalid input: dominant_emotion is None
+    if response["dominant_emotion"] is None:
+        return "Invalid text! Please try again!"
+
     anger = response["anger"]
     disgust = response["disgust"]
     fear = response["fear"]
@@ -34,3 +38,4 @@ def render_index_page():
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
+    
